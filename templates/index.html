@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>Relatório Automático Análise de Dispersão de Óleo</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; text-align: center; margin-top: 50px; }
+        h1 { color: #2c3e50; }
+        form { margin-top: 30px; }
+        input[type="date"] { padding: 10px; font-size: 16px; }
+        button { padding: 12px 25px; font-size: 16px; background-color: #27ae60; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body> <!-- ESSA É A PÁGINA PARA INSERIR A DATA DA SIMULAÇÃO -->
+    <h1>Relatório de Análise de Derramamento de Óleo</h1>
+    <form action="/relatorio" method="post">
+        <label for="sim_date"><h2>Selecione a Data da Simulação:</h2></label>
+        <input type="date" id="sim_date" name="sim_date" required>
+        <br><br>
+        <button type="submit">Gerar Relatório</button>
+    </form>
+</body>
+</html>

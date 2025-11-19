@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>Relatório de Simulação - {{ data.info.data_simulacao }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body> <!-- PÁGINA DO RELATÓRIO -->
+    <div class="container"> 
+        <header class="card">  <!-- CABEÇALHO -->
+            <h1>Relatório de Análise: Dispersão de Óleo</h1>
+            <p><strong>Data da Simulação:</strong> {{ data.info.data_simulacao }} | <strong>Local:</strong> {{ data.info.local }} <!-- | <strong>Gerado em:</strong> {{ data.info.data_atual }}</p> -->
+            
+        </header>
+
+        
+
+        {% if gif_path %}
+        <div class="card">
+           <!-- Simulação da Dispersão de Óleo -->
+            <img src="{{ url_for('serve_simulation_file', filepath=gif_path) }}" alt="Animação da Dispersão" class="gif">
+        </div>
+        {% endif %}
+
+         <div class="card">
+            <!-- Gráficos das Variáveis do Modelo -->
+            <div class="grid-container">
+                {% for var, path in graficos_sim.items() %}
+                <div class="grid-item">
+                    <img src="{{ url_for('serve_simulation_file', filepath=data.info.data_simulacao + '/' + path) }}" alt="Gráfico de {{ var }}">
+                   <div class="grid-container-desc">
+                        <div class="grid-desc-img">
+                            <img src="/icons/air_24dp_BB271A_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                        </div>
+                      <!-- <div class="grid-desc-text">
+                            <p>{{ data.dados_simulacao.estatisticas[var] }}</p>
+                        </div> -->
+                     </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+                <!-- SUMÁRIO -->
+        <div class="card">
+            <h2>Sumário Executivo: Previsão de Comportamento</h2>
+
+            <p>{{ data.analise.paragrafo_simulacao }} {{ data.analise.paragrafo_isl }}</p>
+
+            <p>{{ data.analise.paragrafo_sumario }} {{ data.analise.paragrafo_previsao }}</p>
+        </div>
+
+       <!-- GRÁFICOS API -->
+
+        <div class="card">
+            <h2>Série Histórica (Semana Anterior)</h2>
+            {% if graficos_hist %}
+                <div class="grid-container">
+                    {% for var, path in graficos_hist.items() %}
+                    <div class="grid-item">
+                        <img src="{{ url_for('serve_simulation_file', filepath=data.info.data_simulacao + '/' + path) }}" alt="Gráfico de {{ var }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="warning">Dados históricos da API não puderam ser carregados.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Previsão Meteorológica (Próxima Semana)</h2>
+            {% if graficos_prev %}
+                <div class="grid-container">
+                    {% for var, path in graficos_prev.items() %}
+                    <div class="grid-item">
+                        <img src="{{ url_for('serve_simulation_file', filepath=data.info.data_simulacao + '/' + path) }}" alt="Gráfico de {{ var }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="warning">Dados de previsão da API não puderam ser carregados.</p>
+            {% endif %}
+        </div>
+        <!--
+        {% if frames %}
+        <div class="card">
+            <h2>Evolução da Mancha (Hora a Hora)</h2>
+            <div class="frames-scroller">
+                {% for frame in frames %}
+                <div class="frame">
+                    <img src="{{ url_for('serve_simulation_file', filepath=frame.path) }}" alt="Frame da simulação">
+                    <p>{{ frame.caption }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %} -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* static/css/style.css */
+:root {
+    --background-color: #f4f7f9;
+    --card-background-color: #ffffff;
+    --primary-text-color: #34495e;
+    --header-color: #2c3e50;
+    --border-color: #e_a_e_c_f_1;
+    --shadow-color: rgba(0,0,0,0.08);
+}
+
+body {
+    font-family:'Courier New', Courier, monospace;
+    line-height: 1.6;
+    color: var(--primary-text-color);
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Estilo de cada seção */
+.card {
+    background: var(--card-background-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    padding: 20px 30px;
+    margin-bottom: 20px;
+}
+
+header.card {
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.5em;
+    color: var(--header-color);
+    margin-bottom: 0.2em;
+}
+
+h2 {
+    font-size: 1.2em;
+    color: var(--header-color);
+    padding-bottom: .2em;
+    margin-top: 0;
+}
+
+.gif {
+    max-width: 70%;
+    display: block;
+    margin: 20px auto;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+/* Layout para os gráficos (3 colunas) */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.grid-item img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.grid-item p {
+    font-size: 0.9em;
+    color: #555;
+    text-align: center;
+    margin-top: 5px;
+    background-color: #f5f5f5;
+}
+
+
+.frames-scroller {
+    display: flex;
+    overflow-x: auto; 
+    padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+}
+
+.frame {
+    flex: 0 0 350px; 
+    margin-right: 20px;
+    scroll-snap-align: start;
+}
+
+.frame img {
+    width: 100%;
+    height: auto;
+}
+
+/* Mensagem de aviso (caso a geração de graficos falhe) */
+.warning {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    text-align: center;
+}
+
+@media (max-aspect-ratio: 1/2) {
+  /* Estilos aplicados quando a largura da tela é menor ou igual à altura (mobile) */
+  .grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.gif {
+    max-width: 100%;
+}
+
+.card p {
+    text-align: justify;
+    padding-bottom: 2em;
+}
+
+header h1 {
+    max-width: 70%;
+    margin: auto;
+
+}
+
+header p {
+    max-width: 80%;
+    margin: auto;
+}
+}
